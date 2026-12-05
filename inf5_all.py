@@ -17,6 +17,7 @@ import torch.nn.functional as F
 import pandas as pd
 import numpy as np
 from tqdm import tqdm
+import sys
 
 from pathlib import Path
 from typing import Literal
@@ -536,6 +537,53 @@ if __name__ == "__main__":
     lstfile=lstfile[:5]
     for f in lstfile:
         print(f)
+    print('=================')
+
+    # pred 1
+    cfg.ckpt_file=lstfile[0]
+    cfg.val_parquet = "ds.parquet"
+    cfg.output_csv = "../from5090/pred_1.csv"
+    print(cfg.ckpt_file)
+    print(cfg.val_parquet)
+    print(cfg.output_csv)
+    run_stage_inference(cfg)
+
+    # pred 2
+    cfg.ckpt_file=lstfile[1]
+    cfg.val_parquet = "ds.parquet"
+    cfg.output_csv = "../from5090/pred_2.csv"
+    print(cfg.ckpt_file)
+    print(cfg.val_parquet)
+    print(cfg.output_csv)
+    run_stage_inference(cfg)
+
+    # pred 3
+    cfg.ckpt_file=lstfile[2]
+    cfg.val_parquet = "ds.parquet"
+    cfg.output_csv = "../from5090/pred_3.csv"
+    print(cfg.ckpt_file)
+    print(cfg.val_parquet)
+    print(cfg.output_csv)
+    run_stage_inference(cfg)
+
+    # pred 4
+    cfg.ckpt_file=lstfile[3]
+    cfg.val_parquet = "ds.parquet"
+    cfg.output_csv = "../from5090/pred_4.csv"
+    print(cfg.ckpt_file)
+    print(cfg.val_parquet)
+    print(cfg.output_csv)
+    run_stage_inference(cfg)
+
+    # pred 5
+    cfg.ckpt_file=lstfile[4]
+    cfg.val_parquet = "ds.parquet"
+    cfg.output_csv = "../from5090/pred_5.csv"
+    print(cfg.ckpt_file)
+    print(cfg.val_parquet)
+    print(cfg.output_csv)
+    run_stage_inference(cfg)
+    
     """
     lstfile=get_sorted_filenames(target_dir, sort_by="created")
     lstfile=lstfile[:5]
