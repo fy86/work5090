@@ -18,6 +18,7 @@ from torch.utils.data import Dataset
 import pandas as pd
 import numpy as np
 from tqdm import tqdm
+import sys
 
 # 开启 Ampere+ 架构 TF32 矩阵乘法加速
 torch.set_float32_matmul_precision('high')
@@ -100,7 +101,7 @@ class StageConfig:
     #   'last_h'   : 单点决胜，仅计算序列最末尾最后一个 H (明日H) 的 Loss (仅最后一步输出 64 维)
     loss_mode: str = "all_ohlc"
     last_k_days: int = 8                     # 当 loss_mode == 'last_k_h' 时生效 (例如聚焦最后8天带15m前导的H)
-    context_warmup_tokens: int = 1  # 25          # 'all_ohlc' / 'all_h' 下跳过序列前 N 个缺乏上下文的 Token 🔴🔴
+    context_warmup_tokens: int = 5  # 25          # 'all_ohlc' / 'all_h' 下跳过序列前 N 个缺乏上下文的 Token 🔴🔴
     ignore_index: int = -100
 
     # === [E] 模型骨干固定超参数 (所有 Stage 严禁改动，确保权重 100% 兼容) ===
@@ -1032,6 +1033,11 @@ def generate_mock_multi_stage_parquets_if_needed(base_dir: str, num_days: int = 
 if __name__ == "__main__":
     # 1. 若本地无数据，自动生成 D1(322), D2(642), D3(778) 仿真数据用于验证流水线
     generate_mock_multi_stage_parquets_if_needed(cfg.base_dir)
+
+    print(f' pth save to : {cfg.save_ckpt_path}')
+    if len(sys.argv)>1:
+        cfg.save_ckpt_path=f'../pth/pth_{sys.argv[1]}'
+        print(f' pth save to : {cfg.save_ckpt_path}')
 
     # 2. 执行当前文件配置的 Stage 训练
     run_stage_training(cfg)
