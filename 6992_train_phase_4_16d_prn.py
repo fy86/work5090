@@ -120,10 +120,11 @@ class TrainConfig:
     eval_interval_steps: int = 300
     patience: int = 12
     # 可选: 'val_last_target_loss' | 'val_stage_loss' | 'daily_auc' | 'global_auc'
-    anchor_metric: str = "val_last_target_loss"
+    # anchor_metric: str = "val_last_target_loss"
+    anchor_metric: str = "daily_auc"           #  🟢🔴
     pos_class_idx: int = 1                  # 重点监控类别: 1 = 可买 & H > 2%
 
-    max_train_steps: int = 3000             # joint 推荐 3000; 切回 last_k_target 时可改回 4500
+    max_train_steps: int = 1800 # 3000             # joint 推荐 3000; 切回 last_k_target 时可改回 4500 🔴
     stop_at_step: int = 0
 
     seed: int = 42
